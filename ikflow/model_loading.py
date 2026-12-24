@@ -11,7 +11,7 @@ from ikflow.ikflow_solver import IKFlowSolver
 from ikflow.model import IkflowModelParameters
 from ikflow.config import MODELS_DIR
 
-with open(get_filepath("model_descriptions.yaml"), "r") as f:
+with open(get_filepath("model_descriptions.yaml"), "r", encoding="utf-8-sig") as f:
     MODEL_DESCRIPTIONS = yaml.safe_load(f)
 
 

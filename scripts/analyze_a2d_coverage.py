@@ -44,7 +44,9 @@ def main():
    entry={'name':f'coverage_{i+1}','poses':targets.cpu().tolist(),'reference_joints':trajectory.tolist(),'mean_mm':e.mean().item()*1000,'p95_mm':torch.quantile(e,.95).item()*1000,'mean_deg':torch.rad2deg(a).mean().item()}
    results.append(entry);print(entry['name'],entry['mean_mm'],entry['mean_deg'],flush=True)
   report={'model':'a2d_local_step48000','joint_names':r.actuated_joint_names,'joint_quantiles':quantiles.tolist(),'trajectories':results}
-  Path('ikflow/local_models/a2d_demo_targets.json').write_text(json.dumps(report,indent=2))
+  output = Path(__file__).resolve().parents[1] / 'ikflow/demo_targets/a2d_demo_targets.json'
+  output.parent.mkdir(parents=True, exist_ok=True)
+  output.write_text(json.dumps(report,indent=2), encoding='utf-8')
   lines=['# A2D 数据覆盖与演示轨迹','', '训练集全部样本分位数；升降单位 m，其余 rad。','', '| 关节 | min | P1 | median | P99 | max |','|---|---:|---:|---:|---:|---:|']
   for name,values in zip(r.actuated_joint_names,quantiles.T):lines.append('| '+name+' | '+' | '.join(f'{v:.4f}' for v in values)+' |')
   lines+=['','轨迹按腰部低/中/高位置选择，不按模型误差筛选；围绕真实训练样本在各关节 P1–P99 范围的 ±2.5% 内变化。121 个参考关节配置全部通过当前 Klampt 自碰撞检查。目标由 FK 产生，姿态随轨迹变化。','', '| 轨迹 | 平均位置 mm | P95位置 mm | 平均角度 ° |','|---|---:|---:|---:|']

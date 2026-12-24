@@ -107,7 +107,7 @@ a2d_local_step176000:
   coeff_fn_internal_size: 1024
   rnvp_clamp:             2.5
   robot_name:             'a2d'
-  model_weights_path:     '../models/a2d_step176000.pkl'
+  model_weights_path:     '..\models\ikflow-checkpoint-step=48000.ckpt'
   softflow_noise_scale:   0.001
 
 # Network architecture is read directly from the Lightning checkpoint.

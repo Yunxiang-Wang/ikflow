@@ -57,14 +57,19 @@ def _coverage_target_function(name):
     import json
     from pathlib import Path
 
-    report = json.loads((Path(__file__).parent / "local_models/a2d_demo_targets.json").read_text())
+    report = json.loads((Path(__file__).parent / "demo_targets/a2d_demo_targets.json").read_text(encoding="utf-8"))
     entries = {entry["name"]: entry for entry in report["trajectories"]}
     if name not in entries:
         raise ValueError(f"Unknown target {name}; available: {list(entries)}")
     poses = torch.tensor(entries[name]["poses"], device=DEVICE, dtype=DEFAULT_TORCH_DTYPE)
 
+    from time import monotonic
+
+    start_time = monotonic()
+    duration = float(report.get("cycle_seconds", 24.0))
+
     def target(counter):
-        phase = (counter / 4) % (len(poses) - 1)
+        phase = 0.0 if counter == 0 else ((monotonic() - start_time) % duration) / duration * (len(poses) - 1)
         index = int(phase)
         pose = torch.lerp(poses[index], poses[index + 1], phase - index)
         pose[3:] = pose[3:] / torch.linalg.vector_norm(pose[3:])
