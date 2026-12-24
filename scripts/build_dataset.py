@@ -162,10 +162,10 @@ python scripts/build_dataset.py --robot_name=a2d_arm --training_set_size=2500000
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--robot_name", type=str)
-    parser.add_argument("--training_set_size", type=int, default=int(2.5 * 1e6))
+    parser.add_argument("--robot_name",default="a2d", type=str)
+    parser.add_argument("--training_set_size", type=int, default=int(2.5 * 1e5))
     parser.add_argument("--test_set_size", type=int, default=TEST_SET_SIZE)
-    parser.add_argument("--only_non_self_colliding", action="store_true")
+    parser.add_argument("--only_non_self_colliding", default=True, action="store_false")
     args = parser.parse_args()
 
     robot = get_robot(args.robot_name)

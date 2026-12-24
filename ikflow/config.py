@@ -2,14 +2,14 @@
 
 import os
 import torch
-
+from pathlib import Path
 from jrl.config import DEVICE
 
 DEFAULT_TORCH_DTYPE = torch.float32
 print(f"ikflow/config.py | Using device: '{DEVICE}'")
 
 # ~/.cache/ikflow/
-DEFAULT_DATA_DIR = os.path.join(os.path.expanduser("~"), ".cache/ikflow/")
+DEFAULT_DATA_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))
 
 #
 WANDB_CACHE_DIR = os.path.join(DEFAULT_DATA_DIR, "wandb/")

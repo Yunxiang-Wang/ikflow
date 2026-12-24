@@ -30,7 +30,7 @@ DEFAULT_COUPLING_LAYER = "glow"
 DEFAULT_RNVP_CLAMP = 2.5
 DEFAULT_SOFTFLOW_NOISE_SCALE = 0.001
 DEFAULT_SOFTFLOW_ENABLED = True
-DEFAULT_N_NODES = 6
+DEFAULT_N_NODES = 12
 DEFAULT_DIM_LATENT_SPACE = 8
 DEFAULT_COEFF_FN_INTERNAL_SIZE = 1024
 DEFAULT_COEFF_FN_CONFIG = 3
@@ -114,7 +114,7 @@ if __name__ == "__main__":
     # Note: WandB saves artifacts by the run ID (i.e. '34c2gimi') not the run name ('dashing-forest-33'). This is
     # slightly annoying because you need to click on a run to get its ID.
     parser.add_argument("--wandb_run_id_to_load_checkpoint", type=str, help="Example: '34c2gimi'")
-    parser.add_argument("--robot_name", type=str)
+    parser.add_argument("--robot_name",default="a2d", type=str)
 
     # Model parameters
     parser.add_argument("--coupling_layer", type=str, default=DEFAULT_COUPLING_LAYER)

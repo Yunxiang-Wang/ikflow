@@ -3,13 +3,16 @@ __pycache__/
 thirdparty/mdn/mdn/__pycache__/
 thirdparty/mdn/mdn/__pycache__/__init__.cpython-38.pyc
 thirdparty/mdn/mdn/__pycache__/models.cpython-38.pyc
+training_logs/
 a2d_smoke.log
-ikflow-checkpoint-step=48000.ckpt
 # Virtual Environments
 venv/
 venvTemp/
 venv-test/
 lightning_logs/
+models/
+datasets/
+test.py
 
 # IDE Config
 .vscode/

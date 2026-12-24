@@ -103,11 +103,11 @@ rizon4__snowy-brook-208__global_step=2.75M:
 a2d_local_step176000:
   nb_nodes:               12
   dim_latent_space:       10
-  coeff_fn_config:        3
+  coeff_fn_config:        3 #里面一层迭代的层数
   coeff_fn_internal_size: 1024
   rnvp_clamp:             2.5
   robot_name:             'a2d'
-  model_weights_path:     'local_models/a2d_step176000.pkl'
+  model_weights_path:     '../models/a2d_step176000.pkl'
   softflow_noise_scale:   0.001
 
 # Network architecture is read directly from the Lightning checkpoint.
