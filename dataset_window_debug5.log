@@ -1,0 +1,97 @@
+ikflow/config.py | Using device: 'cuda:0'
+WorldModel::LoadRobot: C:\Users\Administrator\AppData\Local\Temp\tmpw5k5__af\A2D_link_filepaths_absolute.urdf
+URDFParser: 'default' collision group has 2collisions for Link 'base_link', taking the first one as default
+URDFParser: 'default' collision group has 2collisions for Link 'waist_lift_link', taking the first one as default
+URDFParser: 'default' collision group has 4collisions for Link 'waist_pitch_link', taking the first one as default
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_dark] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Link size: 49
+URDFParser: Joint size: 44
+URDFParser: Done loading robot file C:\Users\Administrator\AppData\Local\Temp\tmpw5k5__af\A2D_link_filepaths_absolute.urdf
+Dataset a2d/test: displaying 3 of 15000 rows
+FK max error: 0.000060 mm, 0.055953 deg
+Joint-limit violations: 0; self-collisions: 0
+WorldModel::LoadRobot: C:\Users\Administrator\AppData\Local\Temp\tmpirkuo3m9\a2d_visual.urdf
+URDFParser: 'default' collision group has 2collisions for Link 'base_link', taking the first one as default
+URDFParser: 'default' collision group has 2collisions for Link 'waist_lift_link', taking the first one as default
+URDFParser: 'default' collision group has 4collisions for Link 'waist_pitch_link', taking the first one as default
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_dark] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Link size: 49
+URDFParser: Joint size: 44
+Geometry: Loading 6 meshes from C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_base_link.dae into Group
+Geometry: Loading 6 meshes from C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_base_link.dae into Group
+URDFParser: Done loading robot file C:\Users\Administrator\AppData\Local\Temp\tmpirkuo3m9\a2d_visual.urdf
+***  klampt.vis: using Qt5 as the visualization backend  ***
+vis: creating GL window
+######### QtGLWindow setProgram ###############
+#########################################
+klampt.vis: Making window 0
+#########################################
+######### QtGLWindow Initialize GL ###############
+QtGLWindow.resizeGL: called when invisible?
+QtGLWindow.paintGL: called while invisible?
+TriMeshTopology: mesh has 1336 triangles with duplicate neighbors!
+  Triangle range 103 to 12337
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 2493 triangles with duplicate neighbors!
+  Triangle range 1 to 8735
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 182 triangles with duplicate neighbors!
+  Triangle range 1 to 1514
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 63 triangles with duplicate neighbors!
+  Triangle range 494 to 2607
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 216 triangles with duplicate neighbors!
+  Triangle range 0 to 1050
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 835 triangles with duplicate neighbors!
+  Triangle range 3 to 2745
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 348 triangles with duplicate neighbors!
+  Triangle range 24 to 3100
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 154 triangles with duplicate neighbors!
+  Triangle range 48 to 2571
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 357 triangles with duplicate neighbors!
+  Triangle range 0 to 3093
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 216 triangles with duplicate neighbors!
+  Triangle range 77 to 2665
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 182 triangles with duplicate neighbors!
+  Triangle range 80 to 2730
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 1343 triangles with duplicate neighbors!
+  Triangle range 532 to 5616
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 230 triangles with duplicate neighbors!
+  Triangle range 4 to 1035
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 712 triangles with duplicate neighbors!
+  Triangle range 4 to 2743
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 442 triangles with duplicate neighbors!
+  Triangle range 31 to 2985
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 252 triangles with duplicate neighbors!
+  Triangle range 2 to 3372
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 384 triangles with duplicate neighbors!
+  Triangle range 17 to 3099
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 139 triangles with duplicate neighbors!
+  Triangle range 110 to 2322
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 188 triangles with duplicate neighbors!
+  Triangle range 80 to 2850
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 2140 triangles with duplicate neighbors!
+  Triangle range 529 to 5610
+  May see strange results for some triangle mesh operations

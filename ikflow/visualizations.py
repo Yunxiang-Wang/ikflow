@@ -3,7 +3,7 @@ from time import sleep
 from dataclasses import dataclass
 
 from jrl.robot import Robot
-from jrl.robots import Panda, Fetch, FetchArm, Rizon4
+from jrl.robots import Panda, Fetch, FetchArm, Rizon4, A2D, A2DArm
 from klampt.math import so3
 from klampt.model import coordinates, trajectory
 from klampt import vis
@@ -18,6 +18,8 @@ from ikflow.evaluation_utils import solution_pose_errors
 
 
 _OSCILLATE_LATENT_TARGET_POSES = {
+    A2D.name: torch.tensor([0.41585225, 0.36653814, 0.74369377, 0.32892931, 0.47670484, -0.50546169, 0.63958305], dtype=DEFAULT_TORCH_DTYPE),
+    A2DArm.name: torch.tensor([0.37139493, 0.36653835, 0.59639430, 0.27682388, 0.41047165, -0.53577441, 0.68397909], dtype=DEFAULT_TORCH_DTYPE),
     Panda.name: torch.tensor([0.25, 0.65, 0.45, 1.0, 0.0, 0.0, 0.0], dtype=DEFAULT_TORCH_DTYPE),
     Fetch.name: torch.tensor([0.45, 0.65, 0.55, 1.0, 0.0, 0.0, 0.0], dtype=DEFAULT_TORCH_DTYPE),
     FetchArm.name: torch.tensor([0.6, 0.5, 0.75, 1.0, 0.0, 0.0, 0.0], dtype=DEFAULT_TORCH_DTYPE),
@@ -25,6 +27,14 @@ _OSCILLATE_LATENT_TARGET_POSES = {
 }
 
 _TARGET_POSE_FUNCTIONS = {
+    A2D.name: lambda counter: torch.tensor(
+        [0.41585225 + 0.02 * np.sin(counter / 50), 0.36653814, 0.74369377,
+         0.32892931, 0.47670484, -0.50546169, 0.63958305], dtype=DEFAULT_TORCH_DTYPE
+    ),
+    A2DArm.name: lambda counter: torch.tensor(
+        [0.37139493 + 0.02 * np.sin(counter / 50), 0.36653835, 0.59639430,
+         0.27682388, 0.41047165, -0.53577441, 0.68397909], dtype=DEFAULT_TORCH_DTYPE
+    ),
     Panda.name: lambda counter: torch.tensor(
         [0.4 * np.sin(counter / 50), 0.6, 0.75, 0.7071068, -0.7071068, 0.0, 0.0], dtype=DEFAULT_TORCH_DTYPE
     ),
@@ -40,6 +50,27 @@ _TARGET_POSE_FUNCTIONS = {
 }
 
 PI = np.pi
+
+
+def _coverage_target_function(name):
+    """Replay dense FK target samples from the measured A2D coverage report."""
+    import json
+    from pathlib import Path
+
+    report = json.loads((Path(__file__).parent / "local_models/a2d_demo_targets.json").read_text())
+    entries = {entry["name"]: entry for entry in report["trajectories"]}
+    if name not in entries:
+        raise ValueError(f"Unknown target {name}; available: {list(entries)}")
+    poses = torch.tensor(entries[name]["poses"], device=DEVICE, dtype=DEFAULT_TORCH_DTYPE)
+
+    def target(counter):
+        phase = (counter / 4) % (len(poses) - 1)
+        index = int(phase)
+        pose = torch.lerp(poses[index], poses[index + 1], phase - index)
+        pose[3:] = pose[3:] / torch.linalg.vector_norm(pose[3:])
+        return pose
+
+    return target
 
 
 def _defer_screen_labels(scene):
@@ -93,9 +124,29 @@ def _run_demo(
     demo_state: Any = None,
     time_p_loop: float = 2.5,
     title: str = "Anonymous demo",
+    main_thread: bool = False,
 ):
     """Internal function for running a demo."""
     worlds = [robot.klampt_world_model]
+    if robot.name in ("a2d", "a2d_arm"):
+        # Keep the collision world intact; load a separate world for visual meshes.
+        import tempfile
+        import xml.etree.ElementTree as ET
+        from pathlib import Path
+
+        root = ET.parse(robot.urdf_filepath_absolute).getroot()
+        options = root.find("klampt")
+        if options is None:
+            options = ET.SubElement(root, "klampt")
+        options.set("use_vis_geom", "1")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "a2d_visual.urdf"
+            ET.ElementTree(root).write(path)
+            visual_world = WorldModel()
+            visual_world.loadRobot(str(path))
+            if visual_world.numRobots() != 1:
+                raise RuntimeError("Failed to load A2D visual meshes")
+        worlds = [visual_world]
     if n_worlds > 1:
         for _ in range(n_worlds - 1):
             worlds.append(worlds[0].copy())
@@ -127,13 +178,29 @@ def _run_demo(
     setup_fn(worlds)
 
     vis.setWindowTitle(title)
+    if main_thread:
+        from time import monotonic
+
+        next_update = [0.0]
+
+        def tick():
+            now = monotonic()
+            if now < next_update[0]:
+                return
+            loop_fn(worlds, demo_state)
+            viz_update_fn(worlds, demo_state)
+            next_update[0] = now + time_p_loop
+
+        vis.loop(callback=tick)
+        return
     vis.show()
     while vis.shown():
         # Modify the world here. Do not modify the internal state of any visualization items outside of the lock
         vis.lock()
-
-        loop_fn(worlds, demo_state)
-        vis.unlock()
+        try:
+            loop_fn(worlds, demo_state)
+        finally:
+            vis.unlock()
 
         # Outside of the lock you can use any vis.X functions, including vis.setItemConfig() to modify the state of objects
         viz_update_fn(worlds, demo_state)
@@ -175,7 +242,7 @@ def visualize_fk(ik_solver: IKFlowSolver, solver="klampt"):
     _run_demo(robot, n_worlds, setup_fn, loop_fn, viz_update_fn, time_p_loop=time_p_loop, title=title)
 
 
-def oscillate_latent(ik_solver: IKFlowSolver):
+def oscillate_latent(ik_solver: IKFlowSolver, target_name=None):
     """Fixed end pose, oscillate through the latent space"""
 
     n_worlds = 2
@@ -183,12 +250,13 @@ def oscillate_latent(ik_solver: IKFlowSolver):
     time_dilation = 0.75
     title = "Fixed end pose with oscillation through the latent space"
     robot = ik_solver.robot
-    target_pose = _OSCILLATE_LATENT_TARGET_POSES[ik_solver.robot.name]
+    target_pose = _OSCILLATE_LATENT_TARGET_POSES[robot.name]
+    if target_name is not None:
+        target_pose = _coverage_target_function(target_name)(0)
     rev_input = torch.zeros(1, ik_solver.network_width).to(DEVICE)
 
     def setup_fn(worlds):
-        del worlds
-        vis.add("robot", robot._klampt_robot)
+        vis.add("robot", worlds[0].robot(0))
 
         # Axis
         vis.add("coordinates", coordinates.manager())
@@ -226,6 +294,7 @@ def oscillate_latent(ik_solver: IKFlowSolver):
         solutions = solutions.detach().cpu().numpy()
         # qs = robot._x_to_qs(solutions)
         robot.set_klampt_robot_config(solutions[0])
+        worlds[0].robot(0).setConfig(robot._klampt_robot.getConfig())
 
         # Update _demo_state
         _demo_state.counter += 1
@@ -247,7 +316,7 @@ def oscillate_latent(ik_solver: IKFlowSolver):
 
 
 # TODO(@jeremysm): Add/flesh out plots. Consider plotting each solutions x, or error
-def oscillate_target(ik_solver: IKFlowSolver, nb_sols=5, fixed_latent=True):
+def oscillate_target(ik_solver: IKFlowSolver, nb_sols=5, fixed_latent=True, target_name=None):
     """Oscillating target pose"""
 
     time_p_loop = 0.01
@@ -258,6 +327,8 @@ def oscillate_target(ik_solver: IKFlowSolver, nb_sols=5, fixed_latent=True):
 
     robot = ik_solver.robot
     target_pose_fn = _TARGET_POSE_FUNCTIONS[robot.name]
+    if target_name is not None:
+        target_pose_fn = _coverage_target_function(target_name)
 
     def setup_fn(worlds):
         vis.add("coordinates", coordinates.manager())
@@ -272,7 +343,7 @@ def oscillate_target(ik_solver: IKFlowSolver, nb_sols=5, fixed_latent=True):
         vis.logPlot("solution_error", "l2 (mm)", 0)
         vis.logPlot("solution_error", "angular (deg)", 0)
         vis.setPlotDuration("solution_error", 5)
-        vis.setPlotRange("solution_error", 0, 25)
+        # Let large errors remain visible instead of clipping them above 25.
 
         # update the cameras pose
         # vp = vis.getViewport()
@@ -317,6 +388,60 @@ def oscillate_target(ik_solver: IKFlowSolver, nb_sols=5, fixed_latent=True):
     _run_demo(
         robot, nb_sols, setup_fn, loop_fn, viz_update_fn, demo_state=demo_state, time_p_loop=time_p_loop, title=title
     )
+
+
+def visualize_dataset(robot, split="test", count=100, interval=1.0, start=0, stride=1):
+    """Inspect saved samples directly, with FK consistency and collision diagnostics."""
+    from ikflow.utils import get_dataset_directory, get_dataset_filepaths
+    from ikflow.config import DATASET_TAG_NON_SELF_COLLIDING
+    from ikflow.evaluation_utils import pose_errors
+
+    paths = get_dataset_filepaths(get_dataset_directory(robot.name), [DATASET_TAG_NON_SELF_COLLIDING])
+    offset = 0 if split == "train" else 2
+    joints = torch.load(paths[offset], map_location="cpu", weights_only=True)
+    poses = torch.load(paths[offset + 1], map_location="cpu", weights_only=True)
+    if joints.ndim != 2 or joints.shape[1] != robot.ndof or poses.shape != (len(joints), 7):
+        raise ValueError("Dataset joint/pose dimensions do not match this robot")
+    if start >= len(joints):
+        raise ValueError(f"start_index must be below dataset size {len(joints)}")
+    indices = list(range(start, min(len(joints), start + count * stride), stride))
+    selected_joints = joints[indices].numpy()
+    selected_poses = poses[indices].numpy()
+    if not np.isfinite(selected_joints).all() or not np.isfinite(selected_poses).all():
+        raise ValueError("Selected dataset samples contain NaN or Inf")
+    actual = robot.forward_kinematics_klampt(selected_joints)
+    e, a = pose_errors(torch.tensor(actual, dtype=DEFAULT_TORCH_DTYPE),
+                       torch.tensor(selected_poses, dtype=DEFAULT_TORCH_DTYPE))
+    limits = np.asarray(robot.actuated_joints_limits)
+    exceeded = np.any((selected_joints < limits[:, 0] - 1e-6) |
+                      (selected_joints > limits[:, 1] + 1e-6), axis=1)
+    collisions = [robot.config_self_collides(q) for q in selected_joints]
+    print(f"Dataset {robot.name}/{split}: displaying {len(indices)} of {len(joints)} rows")
+    print(f"FK max error: {e.max().item()*1000:.6f} mm, {torch.rad2deg(a).max().item():.6f} deg")
+    print(f"Joint-limit violations: {int(exceeded.sum())}; self-collisions: {sum(collisions)}")
+    state = {"cursor": 0}
+
+    def setup(worlds):
+        # Register the owning world, not a temporary RobotModel wrapper.
+        # This also supplies Klampt with the correct world for link appearances.
+        vis.add("dataset_world", worlds[0])
+
+    def loop(worlds, state):
+        cursor = state["cursor"]
+        worlds[0].robot(0).setConfig(robot._x_to_qs(selected_joints[cursor:cursor+1])[0])
+
+    def update(worlds, state):
+        cursor = state["cursor"]
+        _plot_pose("saved_endpoint", selected_poses[cursor], hide_label=True)
+        _plot_pose("FK_endpoint", actual[cursor], hide_label=True)
+        message = (f"row {indices[cursor]} | FK {e[cursor].item()*1000:.4f} mm | "
+                   f"{torch.rad2deg(a[cursor]).item():.4f} deg | "
+                   f"self collision: {collisions[cursor]} | limits: {bool(exceeded[cursor])}")
+        vis.addText("dataset_status", message, position=(10, 20))
+        state["cursor"] = (cursor + 1) % len(indices)
+
+    _run_demo(robot, 1, setup, loop, update, demo_state=state, time_p_loop=interval,
+              title=f"Dataset samples: {robot.name}/{split} (independent configurations)", main_thread=True)
 
 
 def random_target_pose(ik_solver: IKFlowSolver, nb_sols=5):

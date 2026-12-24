@@ -1,0 +1,104 @@
+ikflow/config.py | Using device: 'cuda:0'
+WorldModel::LoadRobot: C:\Users\Administrator\AppData\Local\Temp\tmpn2lslaq3\A2D_link_filepaths_absolute.urdf
+URDFParser: 'default' collision group has 2collisions for Link 'base_link', taking the first one as default
+URDFParser: 'default' collision group has 2collisions for Link 'waist_lift_link', taking the first one as default
+URDFParser: 'default' collision group has 4collisions for Link 'waist_pitch_link', taking the first one as default
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_dark] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Link size: 49
+URDFParser: Joint size: 44
+URDFParser: Done loading robot file C:\Users\Administrator\AppData\Local\Temp\tmpn2lslaq3\A2D_link_filepaths_absolute.urdf
+Dataset a2d/test: displaying 3 of 15000 rows
+FK max error: 0.000060 mm, 0.055953 deg
+Joint-limit violations: 0; self-collisions: 0
+WorldModel::LoadRobot: C:\Users\Administrator\AppData\Local\Temp\tmp5koq_o51\a2d_visual.urdf
+URDFParser: 'default' collision group has 2collisions for Link 'base_link', taking the first one as default
+URDFParser: 'default' collision group has 2collisions for Link 'waist_lift_link', taking the first one as default
+URDFParser: 'default' collision group has 4collisions for Link 'waist_pitch_link', taking the first one as default
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_dark] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Link size: 49
+URDFParser: Joint size: 44
+Geometry: Loading 6 meshes from C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_base_link.dae into Group
+Geometry: Loading 6 meshes from C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_base_link.dae into Group
+URDFParser: Done loading robot file C:\Users\Administrator\AppData\Local\Temp\tmp5koq_o51\a2d_visual.urdf
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "C:\Users\Administrator\Desktop\ikflow\ikflow\visualizations.py", line 435, in visualize_dataset
+    _run_demo(robot, 1, setup, loop, update, demo_state=state, time_p_loop=interval,
+  File "C:\Users\Administrator\Desktop\ikflow\ikflow\visualizations.py", line 153, in _run_demo
+    mesh = geometry.convert("TriangleMesh")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\robotsim.py", line 3577, in convert
+    return _robotsim.Geometry3D_convert(self, type, param)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Cannot perform the geometry conversion Group -> TriangleMesh
+~GeometryManager: Warning, destruction of global objects is out of order?
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_base_link.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link1.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link2.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link3.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link4.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link5.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link6.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link7.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_base_link.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link1.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link2.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link3.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link4.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link5.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link6.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link7.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/base_link.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/head_pitch_link.STL[ transform 1 0 0 0
+0 -1 7.34641e-06 0
+0 -7.34641e-06 -1 0
+0 0 0 1]
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/head_yaw_link.STL
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_inner_finger.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_inner_knuckle.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_outer_finger.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_outer_knuckle.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 2 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/collision/robotiq_arg2f_base_link.stl
+Destroying GeometryManager, have 2 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_base_link.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_inner_finger.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_inner_knuckle.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_outer_finger.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_outer_knuckle.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/waist_lift_link.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/waist_pitch_link.STL[ transform -3.67321e-06 1 0 0
+-1 -3.67321e-06 0 0
+0 0 1 0
+0 0 0 1]

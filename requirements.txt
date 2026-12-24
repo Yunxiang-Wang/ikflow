@@ -1,5 +1,10 @@
 # Python >=3.10,<3.12
 # Direct dependencies from pyproject.toml
+torch==2.3.0+cu121 --index-url https://mirror.sjtu.edu.cn/pytorch-wheels/cu121/
+torchvision==0.18.0+cu121 --index-url https://mirror.sjtu.edu.cn/pytorch-wheels/cu121/
+torchaudio==2.3.0+cu121 --index-url https://mirror.sjtu.edu.cn/pytorch-wheels/cu121/
+pynvml
+setuptools==66.0.0
 freia==0.2
 jupyter>=1.1.1
 matplotlib>=3.7.5

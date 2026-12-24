@@ -42,26 +42,17 @@ def print_saved_datasets_stats(tags: List[str], robots: Optional[Robot] = []):
     print(f"\nrobot {sp} dataset_name {sp} sum_joint_range")
     print(f"----- {sp} ------------ {sp} ---------------")
 
-    # For each child directory (for each robot) in config.DATASET_DIR:
+    # Each robot may have different saved tag combinations. Inspect files that exist.
     for dataset_directory, dirs, files in os.walk(DATASET_DIR):
-        # Ignore the config.DATASET_DIR itself. os.walk returns the parent direcory followed by all child
-        # directories
-        if len(dirs) > 0:
-            continue
-
-        dataset_name = dataset_directory.split("/")[-1]
-        robot_name = dataset_name.split("_")[0]
-
-        try:
-            samples_tr_file_path, _, _, _, _ = get_dataset_filepaths(dataset_directory, tags)
-            samples_tr = torch.load(samples_tr_file_path)
+        dataset_name = os.path.basename(os.path.normpath(dataset_directory))
+        for filename in sorted(files):
+            if filename != "samples_tr.pt" and not filename.startswith("samples_tr.pt__tag"):
+                continue
+            samples_tr_file_path = os.path.join(dataset_directory, filename)
+            samples_tr = torch.load(samples_tr_file_path, map_location="cpu", weights_only=True)
             sum_joint_range = get_sum_joint_limit_range(samples_tr)
-            print(f"{robot_name} {sp} {dataset_name} {sp} {sum_joint_range}")
-        except FileNotFoundError:
-            samples_tr_file_path, _, _, _, _ = get_dataset_filepaths(dataset_directory, ALL_DATASET_TAGS)
-            samples_tr = torch.load(samples_tr_file_path)
-            sum_joint_range = get_sum_joint_limit_range(samples_tr)
-            print(f"{robot_name} {sp} {dataset_name} {sp} {sum_joint_range}")
+            label = filename.removeprefix("samples_tr.pt") or "(untagged)"
+            print(f"{dataset_name} {sp} {dataset_name}{label} {sp} {sum_joint_range}")
 
 
 # TODO(@jeremysm): Consider adding plots from generated datasets. See `plot_dataset_samples()` in 'Dataset visualization
@@ -124,7 +115,8 @@ def save_dataset_to_disk(
     assert_joint_angle_tensor_in_joint_limits(robot.actuated_joints_limits, samples_te, "samples_te", 0.0)
 
     with open(info_filepath, "w") as f:
-        f.write("Dataset info")
+        f.write("Dataset info\n")
+        f.write(f"  dataset_tags: {tags}\n")
         f.write(f"  robot:             {robot.name}\n")
         f.write(f"  dataset_directory: {dataset_directory}\n")
         f.write(f"  training_set_size: {training_set_size}\n")

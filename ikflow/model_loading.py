@@ -1,6 +1,7 @@
 from typing import Tuple, Optional, Dict
 import yaml
 import os
+import torch
 from urllib.request import urlretrieve
 
 from jrl.robot import Robot
@@ -69,13 +70,19 @@ def get_ik_solver(
                                                             `IkflowModelParameters` parameters object
     """
     assert model_name in MODEL_DESCRIPTIONS, f"Model name '{model_name}' not found in model descriptions"
-    model_weights_url = MODEL_DESCRIPTIONS[model_name]["model_weights_url"]
+    model_weights_url = MODEL_DESCRIPTIONS[model_name].get("model_weights_url")
     robot_name = MODEL_DESCRIPTIONS[model_name]["robot_name"]
     hparams = MODEL_DESCRIPTIONS[model_name]
     assert isinstance(robot_name, str), f"robot_name must be a string, got {type(robot_name)}"
     assert isinstance(hparams, dict), f"model_hyperparameters must be a Dict, got {type(hparams)}"
 
-    model_weights_filepath = download_model(model_weights_url)
+    local_weights = hparams.get("model_weights_path")
+    if local_weights is not None:
+        model_weights_filepath = os.path.expanduser(local_weights)
+        if not os.path.isabs(model_weights_filepath):
+            model_weights_filepath = os.path.join(os.path.dirname(__file__), local_weights)
+    else:
+        model_weights_filepath = download_model(model_weights_url)
     assert os.path.isfile(model_weights_filepath), (
         f"File '{model_weights_filepath}' was not found. Unable to load model weights"
     )
@@ -86,10 +93,41 @@ def get_ik_solver(
 
     # Build IKFlowSolver and set weights
     hyper_parameters = IkflowModelParameters()
-    hyper_parameters.__dict__.update(hparams)
+    checkpoint = None
+    if model_weights_filepath.lower().endswith(".ckpt"):
+        # Local training checkpoints contain an IkflowModelParameters object.
+        checkpoint = torch.load(model_weights_filepath, map_location="cpu", weights_only=False)
+        saved = checkpoint["hyper_parameters"]["base_hparams"]
+        hyper_parameters.__dict__.update(saved if isinstance(saved, dict) else vars(saved))
+    if checkpoint is None:
+        hyper_parameters.__dict__.update(hparams)
     ik_solver = IKFlowSolver(hyper_parameters, robot, compile_model=compile_model)
-    ik_solver.load_state_dict(model_weights_filepath)
+    if checkpoint is None:
+        ik_solver.load_state_dict(model_weights_filepath)
+    else:
+        state = _checkpoint_network_state(checkpoint)
+        network = ik_solver.nn_model
+        if ik_solver._do_compile_model:
+            network = network._orig_mod
+        network.load_state_dict(state, strict=True)
+        ik_solver._model_weights_loaded = True
     return ik_solver, hyper_parameters
+
+
+def _checkpoint_network_state(checkpoint):
+    """Extract the network once from Lightning's duplicated solver/module state."""
+    prefix = "nn_model."
+    state = {
+        key[len(prefix):].removeprefix("_orig_mod."): value
+        for key, value in checkpoint["state_dict"].items()
+        if key.startswith(prefix)
+    }
+    if not state:
+        raise ValueError("Checkpoint contains no nn_model weights")
+    for name, value in state.items():
+        if not torch.isfinite(value).all():
+            raise ValueError(f"Checkpoint contains non-finite weights: {name}")
+    return state
 
 
 if __name__ == "__main__":

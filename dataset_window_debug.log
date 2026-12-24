@@ -1,0 +1,193 @@
+WorldModel::LoadRobot: C:\Users\Administrator\AppData\Local\Temp\tmp9epnzh09\A2D_link_filepaths_absolute.urdf
+URDFParser: 'default' collision group has 2collisions for Link 'base_link', taking the first one as default
+URDFParser: 'default' collision group has 2collisions for Link 'waist_lift_link', taking the first one as default
+URDFParser: 'default' collision group has 4collisions for Link 'waist_pitch_link', taking the first one as default
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_dark] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Link size: 49
+URDFParser: Joint size: 44
+URDFParser: Done loading robot file C:\Users\Administrator\AppData\Local\Temp\tmp9epnzh09\A2D_link_filepaths_absolute.urdf
+WorldModel::LoadRobot: C:\Users\Administrator\AppData\Local\Temp\tmpxcgighs6\a2d_visual.urdf
+URDFParser: 'default' collision group has 2collisions for Link 'base_link', taking the first one as default
+URDFParser: 'default' collision group has 2collisions for Link 'waist_lift_link', taking the first one as default
+URDFParser: 'default' collision group has 4collisions for Link 'waist_pitch_link', taking the first one as default
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_dark] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Material [robotiq_pad] needs to be looked up in <material> definition
+URDFParser: Link size: 49
+URDFParser: Joint size: 44
+Geometry: Loading 6 meshes from C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_base_link.dae into Group
+Geometry: Loading 6 meshes from C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_base_link.dae into Group
+URDFParser: Done loading robot file C:\Users\Administrator\AppData\Local\Temp\tmpxcgighs6\a2d_visual.urdf
+TriMeshTopology: mesh has 1336 triangles with duplicate neighbors!
+  Triangle range 103 to 12337
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 2493 triangles with duplicate neighbors!
+  Triangle range 1 to 8735
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 182 triangles with duplicate neighbors!
+  Triangle range 1 to 1514
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 63 triangles with duplicate neighbors!
+  Triangle range 494 to 2607
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 216 triangles with duplicate neighbors!
+  Triangle range 0 to 1050
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 835 triangles with duplicate neighbors!
+  Triangle range 3 to 2745
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 348 triangles with duplicate neighbors!
+  Triangle range 24 to 3100
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 154 triangles with duplicate neighbors!
+  Triangle range 48 to 2571
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 357 triangles with duplicate neighbors!
+  Triangle range 0 to 3093
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 216 triangles with duplicate neighbors!
+  Triangle range 77 to 2665
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 182 triangles with duplicate neighbors!
+  Triangle range 80 to 2730
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 1343 triangles with duplicate neighbors!
+  Triangle range 532 to 5616
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 230 triangles with duplicate neighbors!
+  Triangle range 4 to 1035
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 712 triangles with duplicate neighbors!
+  Triangle range 4 to 2743
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 442 triangles with duplicate neighbors!
+  Triangle range 31 to 2985
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 252 triangles with duplicate neighbors!
+  Triangle range 2 to 3372
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 384 triangles with duplicate neighbors!
+  Triangle range 17 to 3099
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 139 triangles with duplicate neighbors!
+  Triangle range 110 to 2322
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 188 triangles with duplicate neighbors!
+  Triangle range 80 to 2850
+  May see strange results for some triangle mesh operations
+TriMeshTopology: mesh has 2140 triangles with duplicate neighbors!
+  Triangle range 529 to 5610
+  May see strange results for some triangle mesh operations
+Traceback (most recent call last):
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\vis\backends\qtbackend.py", line 438, in paintGL
+    res = self.program.displayfunc()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\vis\backends\vis_gl.py", line 38, in displayfunc
+    glcommon.GLPluginProgram.displayfunc(self)
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\vis\glprogram.py", line 444, in displayfunc
+    GLRealtimeProgram.displayfunc(self)
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\vis\glprogram.py", line 145, in displayfunc
+    self.display()
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\vis\glprogram.py", line 447, in display
+    if plugin.display(): return True
+       ^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\vis\backends\vis_gl.py", line 205, in display
+    self.renderGL(self.view)
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\vis\visualization.py", line 4192, in renderGL
+    v.drawGL(world,viewport=vp,draw_transparent=False)
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\vis\visualization.py", line 2861, in drawGL
+    app.drawGL(world,viewport,draw_transparent)
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\vis\visualization.py", line 2865, in drawGL
+    item.drawWorldGL()
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\robotsim.py", line 5901, in drawWorldGL
+    return _robotsim.RobotModelLink_drawWorldGL(self, keepAppearance)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Access violation - no RTTI data!
+Timeout (0:00:15)!
+Thread 0x000072dc (most recent call first):
+  File "C:\anaconda\Lib\threading.py", line 1590 in _shutdown
+  File "C:\Users\Administrator\Desktop\ikflow\venv\Lib\site-packages\klampt\vis\backends\vis_qt.py", line 316 in run_app_thread
+  File "C:\anaconda\Lib\threading.py", line 982 in run
+  File "C:\anaconda\Lib\threading.py", line 1045 in _bootstrap_inner
+  File "C:\anaconda\Lib\threading.py", line 1002 in _bootstrap
+
+Thread 0x00009d1c (most recent call first):
+  File "C:\anaconda\Lib\threading.py", line 331 in wait
+  File "C:\anaconda\Lib\threading.py", line 629 in wait
+  File "C:\anaconda\Lib\threading.py", line 1399 in run
+  File "C:\anaconda\Lib\threading.py", line 1045 in _bootstrap_inner
+  File "C:\anaconda\Lib\threading.py", line 1002 in _bootstrap
+
+Thread 0x00007464 (most recent call first):
+  File "C:\Users\Administrator\Desktop\ikflow\ikflow\visualizations.py", line 190 in _run_demo
+  File "C:\Users\Administrator\Desktop\ikflow\ikflow\visualizations.py", line 424 in visualize_dataset
+  File "<stdin>", line 11 in <module>
+~GeometryManager: Warning, destruction of global objects is out of order?
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_base_link.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link1.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link2.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link3.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link4.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link5.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link6.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_left_link7.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_base_link.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link1.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link2.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link3.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link4.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link5.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link6.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/arm_right_link7.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/base_link.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/head_pitch_link.STL[ transform 1 0 0 0
+0 -1 7.34641e-06 0
+0 -7.34641e-06 -1 0
+0 0 0 1]
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/head_yaw_link.STL
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_inner_finger.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_inner_knuckle.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_outer_finger.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/collision/robotiq_arg2f_85_outer_knuckle.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 2 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/collision/robotiq_arg2f_base_link.stl
+Destroying GeometryManager, have 2 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_base_link.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_inner_finger.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_inner_knuckle.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_outer_finger.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 4 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/robotiq_2f_85/visual/robotiq_arg2f_85_outer_knuckle.dae[ transform 0.001 0 0 0
+0 0.001 0 0
+0 0 0.001 0
+0 0 0 1]
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/waist_lift_link.STL
+Destroying GeometryManager, have 1 items left on name C:\Users\Administrator\Desktop\ikflow\jrl\urdfs/a2d/meshes/waist_pitch_link.STL[ transform -3.67321e-06 1 0 0
+-1 -3.67321e-06 0 0
+0 0 1 0
+0 0 0 1]

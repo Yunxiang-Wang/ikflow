@@ -1159,7 +1159,11 @@ def _a2d_ignored_collision_pairs(link_groups):
     """Ignore contacts within rigid groups and across adjacent groups in the chain."""
     from itertools import combinations, product
 
-    pairs = set()
+    # Explicit exclusions shared by A2D and A2DArm.
+    pairs = {
+        tuple(sorted(("arm_left_link2", "waist_pitch_link"))),
+        tuple(sorted(("base_link", "waist_pitch_link"))),
+    }
     for group in link_groups:
         pairs.update(tuple(sorted(pair)) for pair in combinations(group, 2))
     for parent, child in zip(link_groups, link_groups[1:]):
@@ -1169,7 +1173,16 @@ def _a2d_ignored_collision_pairs(link_groups):
 
 class _A2DCollisionGeometry:
     """Shared multi-shape collision support; robot configuration stays explicit below."""
+
     def _initialize_compound_collisions(self, urdf_filepath):
+        # Some STL visuals import with face drawing disabled in Klampt.
+        from klampt import Appearance
+
+        for index in range(self._klampt_robot.numLinks()):
+            link = self._klampt_robot.link(index)
+            if not link.geometry().empty():
+                link.appearance().setDraw(Appearance.FACES, True)
+
         import xml.etree.ElementTree as ET
 
         root = ET.parse(urdf_filepath).getroot()

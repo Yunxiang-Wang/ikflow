@@ -4,6 +4,7 @@ thirdparty/mdn/mdn/__pycache__/
 thirdparty/mdn/mdn/__pycache__/__init__.cpython-38.pyc
 thirdparty/mdn/mdn/__pycache__/models.cpython-38.pyc
 a2d_smoke.log
+ikflow-checkpoint-step=48000.ckpt
 # Virtual Environments
 venv/
 venvTemp/
