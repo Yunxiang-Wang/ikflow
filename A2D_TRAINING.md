@@ -1,17 +1,24 @@
-# A2D 左臂数据集与训练
+# ikflow训练
 
-机器人来自 `Jrl/jrl/urdfs/a2d/A2D.urdf`，使用原 URDF 的关节限位。
+## 环境准备
+创建并激活虚拟环境
+`conda create --name ikflow python==3.11`或者`python -m venv venv`
+安装依赖
+`pip install -r requirements.txt`
 
-| robot_name | 自由度 | 可动关节 | 默认网络维度 |
-| --- | --- | --- | --- |
-| a2d_arm | 7 | 左臂 7 关节 | 8 |
-| a2d | 9 | 腰部升降、腰部俯仰、左臂 7 关节 | 10 |
+## 生成数据集
 
-两者的位姿均在 `base_link` 坐标系中，末端是 `left_robotiq_arg2f_base_link`（夹爪安装基座，不是指尖 TCP）。右臂、头部、夹爪关节固定为零；`a2d_arm` 的腰部也固定为零。腰部旋转在该 URDF 中是 pitch，不是 yaw。
+```shell
+python scripts/build_dataset.py --robot_name=a2d_arm --training_set_size=25000000 --test_set_size=15000
+python scripts/build_dataset.py --robot_name=a2d --training_set_size=25000000 --test_set_size=15000
+```
+数据集会生成在项目的`datasets/$robot_name/`文件夹下
 
-## 先生成数据集
 
-在项目根目录、已激活的虚拟环境运行：
+## 训练
+python scripts/visualize.py --model_name=a2d_local_step176000 --demo_name=oscillate_target --target_name=coverage_2
+
+
 
 ```powershell
 python scripts/build_dataset.py --robot_name=a2d_arm --training_set_size=10000 --test_set_size=500 --only_non_self_colliding

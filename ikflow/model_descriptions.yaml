@@ -100,14 +100,31 @@ rizon4__snowy-brook-208__global_step=2.75M:
 # === A2D (local model, training step 176000)
 #
 
-a2d_local_step176000:
+panda_release:
   nb_nodes:               12
-  dim_latent_space:       10
+  dim_latent_space:       7
+  coeff_fn_config:        3
+  coeff_fn_internal_size: 1024
+  rnvp_clamp:             2.5
+  robot_name:             'panda'
+  model_weights_url:      'https://storage.googleapis.com/ikflow_models/panda/panda__lyric-puddle-191__global_step%3D5.25M.pkl'
+panda_local:
+  nb_nodes:               12
+  dim_latent_space:       7
+  coeff_fn_config:        3
+  coeff_fn_internal_size: 1024
+  rnvp_clamp:             2.5
+  robot_name:             'panda'
+  model_weights_url:      '..\models\panda\ikflow-checkpoint-step=500000.ckpt'
+
+a2d_local:
+  nb_nodes:               12
+  dim_latent_space:       9
   coeff_fn_config:        3 #里面一层迭代的层数
   coeff_fn_internal_size: 1024
   rnvp_clamp:             2.5
   robot_name:             'a2d'
-  model_weights_path:     '..\models\ikflow-checkpoint-step=48000.ckpt'
+  model_weights_path:     '..\models\ikflow-checkpoint-step=500000.ckpt'
   softflow_noise_scale:   0.001
 
 # Network architecture is read directly from the Lightning checkpoint.

@@ -42,69 +42,23 @@ DEFAULT_SIGMOID_ON_OUTPUT = False
 DEFAULT_OPTIMIZER = "adamw"
 DEFAULT_LR = 1e-4
 DEFAULT_BATCH_SIZE = 512
-DEFAULT_N_EPOCHS = 100
+DEFAULT_N_EPOCHS = 10
 DEFAULT_GAMMA = 0.9794578299341784
 DEFAULT_STEP_LR_EVERY = int(int(2.5 * 1e6) / 64)
 DEFAULT_GRADIENT_CLIP_VAL = 1
 
 
 # Logging stats
-DEFAULT_EVAL_EVERY = 20000
+DEFAULT_EVAL_EVERY = 200
 DEFAULT_VAL_SET_SIZE = 500
-DEFAULT_LOG_EVERY = 20000
-DEFAULT_CHECKPOINT_EVERY = 250000
+DEFAULT_LOG_EVERY = 20
+DEFAULT_CHECKPOINT_EVERY = 25000
 
 
 """
-_____________
-Example usage
-
-ROBOT=fr3
-
-# Smoke test - wandb enabled
-uv run python scripts/train.py \
-    --robot_name=$ROBOT \
-    --nb_nodes=6 \
-    --batch_size=128 \
-    --learning_rate=0.0005 \
-    --log_every=125 \
-    --eval_every=50 \
-    --val_set_size=20 \
-    --checkpoint_every=250
-
-
-# Smoke test - wandb enabled, with sigmoid clamping
-uv run python scripts/train.py \
-    --robot_name=$ROBOT \
-    --nb_nodes=6 \
-    --batch_size=64 \
-    --learning_rate=0.0005 \
-    --log_every=250 \
-    --eval_every=250 \
-    --val_set_size=250 \
-    --softflow_enabled=False \
-    --sigmoid_on_output=True \
-    --dim_latent_space=10 \
-    --checkpoint_every=50000
-
-
-# Smoke test - wandb disabled
-uv run python scripts/train.py \
-    --robot_name=$ROBOT \
-    --log_every=25 \
-    --batch_size=64 \
-    --eval_every=100 \
-    --val_set_size=100 \
-    --checkpoint_every=500 \
-    --disable_wandb
-
 # Test the learning rate scheduler
-uv run python scripts/train.py \
-    --robot_name=$ROBOT \
-    --learning_rate=0.01 \
-    --gamma=0.5 \
-    --step_lr_every=10 \
-    --disable_wandb
+python scripts/train.py --robot_name=panda --dim_latent_space=7 --learning_rate=0.0005 --batch_size=128 --disable_wandb
+python scripts/train.py --robot_name=a2d --dim_latent_space=9 --learning_rate=0.0005 --batch_size=128 --disable_wandb
 """
 
 
