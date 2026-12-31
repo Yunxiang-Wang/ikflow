@@ -108,26 +108,48 @@ panda_release:
   rnvp_clamp:             2.5
   robot_name:             'panda'
   model_weights_url:      'https://storage.googleapis.com/ikflow_models/panda/panda__lyric-puddle-191__global_step%3D5.25M.pkl'
-panda_local:
+panda_test:
   nb_nodes:               12
   dim_latent_space:       7
   coeff_fn_config:        3
   coeff_fn_internal_size: 1024
   rnvp_clamp:             2.5
   robot_name:             'panda'
-  model_weights_url:      '..\models\panda\ikflow-checkpoint-step=500000.ckpt'
+  model_weights_url:      '..\models\panda\ikflow-checkpoint-step=75000.ckpt'
 
-a2d_local:
+a2d_test:
   nb_nodes:               12
-  dim_latent_space:       9
+  dim_latent_space:       10
   coeff_fn_config:        3 #里面一层迭代的层数
   coeff_fn_internal_size: 1024
   rnvp_clamp:             2.5
   robot_name:             'a2d'
-  model_weights_path:     '..\models\ikflow-checkpoint-step=500000.ckpt'
-  softflow_noise_scale:   0.001
+  model_weights_path:     '..\models\a2d\ikflow-checkpoint-step=475000.ckpt'
 
-# Network architecture is read directly from the Lightning checkpoint.
-a2d_local_step48000:
+panda_local:
+  nb_nodes:               16
+  dim_latent_space:       8
+  coeff_fn_config:        3
+  coeff_fn_internal_size: 1024
+  rnvp_clamp:             2.5
+  robot_name:             'panda'
+  model_weights_url:      '..\models\panda\ikflow-checkpoint-step=75000.ckpt'
+
+a2d_local:
+  nb_nodes:               16
+  dim_latent_space:       10
+  coeff_fn_config:        3 #里面一层迭代的层数
+  coeff_fn_internal_size: 1024
+  rnvp_clamp:             2.5
   robot_name:             'a2d'
-  model_weights_path:     '../ikflow-checkpoint-step=48000.ckpt'
+  model_weights_path:     '..\models\a2d\ikflow-checkpoint-step=975000.ckpt'
+
+a2d_arm_local:
+  nb_nodes:               16
+  dim_latent_space:       8
+  coeff_fn_config:        3 #里面一层迭代的层数
+  coeff_fn_internal_size: 1024
+  rnvp_clamp:             2.5
+  robot_name:             'a2d_arm'
+  model_weights_path:     '..\models\a2d_arm\ikflow-checkpoint-step=975000.ckpt'
+

@@ -1,5 +1,9 @@
 # ikflow训练
 
+## git拉远程覆盖本地
+git fetch --all
+git reset --hard origin/main
+
 ## 环境准备
 创建并激活虚拟环境
 `conda create --name ikflow python==3.11`或者`python -m venv venv`
@@ -7,16 +11,28 @@
 `pip install -r requirements.txt`
 
 ## 生成数据集
-
 ```shell
 python scripts/build_dataset.py --robot_name=a2d_arm --training_set_size=25000000 --test_set_size=15000
 python scripts/build_dataset.py --robot_name=a2d --training_set_size=25000000 --test_set_size=15000
 ```
 数据集会生成在项目的`datasets/$robot_name/`文件夹下
-
-
 ## 训练
-python scripts/visualize.py --model_name=a2d_local_step176000 --demo_name=oscillate_target --target_name=coverage_2
+```
+CUDA_VISIBLE_DEVICES=1 python scripts/train.py --robot_name=a2d --n_epochs=20 --nb_nodes=16 --dim_latent_space=10 --learning_rate=0.0001 --eval_every=20000 --batch_size=512 --disable_wandb
+CUDA_VISIBLE_DEVICES=1 python scripts/train.py --robot_name=a2d_arm --n_epochs=20 --nb_nodes=16 --dim_latent_space=8 --learning_rate=0.0001 --eval_every=20000 --batch_size=512 --disable_wandb
+
+CUDA_VISIBLE_DEVICES=1 python scripts/train.py --robot_name=panda --dim_latent_space=7 --learning_rate=0.0001 --batch_size=128 --disable_wandb
+python scripts/train.py --robot_name=a2d --dim_latent_space=9 --learning_rate=0.0001 --batch_size=128 --disable_wandb
+python scripts/train.py --robot_name=a2d_arm --dim_latent_space=7 --learning_rate=0.0001 --batch_size=128 --disable_wandb
+```
+## 推理显示
+python scripts/visualize.py --model_name=panda_release --demo_name=oscillate_target
+python scripts/visualize.py --model_name=panda_release --demo_name=oscillate_latent
+python scripts/visualize.py --model_name=panda_local --demo_name=oscillate_target
+python scripts/visualize.py --model_name=panda_local --demo_name=oscillate_latent
+python scripts/visualize.py --model_name=a2d_local --demo_name=oscillate_target --target_name=coverage_2
+python scripts/visualize.py --model_name=a2d_local --demo_name=oscillate_target --target_name=coverage_1
+python scripts/visualize.py --model_name=a2d_local --demo_name=oscillate_latent --target_name=coverage_1
 
 
 

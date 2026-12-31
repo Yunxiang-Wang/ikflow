@@ -19,7 +19,7 @@ from ikflow.evaluation_utils import solution_pose_errors
 
 _OSCILLATE_LATENT_TARGET_POSES = {
     A2D.name: torch.tensor([0.41585225, 0.36653814, 0.74369377, 0.32892931, 0.47670484, -0.50546169, 0.63958305], dtype=DEFAULT_TORCH_DTYPE),
-    A2DArm.name: torch.tensor([0.37139493, 0.36653835, 0.59639430, 0.27682388, 0.41047165, -0.53577441, 0.68397909], dtype=DEFAULT_TORCH_DTYPE),
+    A2DArm.name: torch.tensor([0.6361522079, -0.0211908277, 0.6958273053, 0.6414676905, 0.6830621362, 0.3166519999, 0.1472305954], dtype=DEFAULT_TORCH_DTYPE),
     Panda.name: torch.tensor([0.25, 0.65, 0.45, 1.0, 0.0, 0.0, 0.0], dtype=DEFAULT_TORCH_DTYPE),
     Fetch.name: torch.tensor([0.45, 0.65, 0.55, 1.0, 0.0, 0.0, 0.0], dtype=DEFAULT_TORCH_DTYPE),
     FetchArm.name: torch.tensor([0.6, 0.5, 0.75, 1.0, 0.0, 0.0, 0.0], dtype=DEFAULT_TORCH_DTYPE),
@@ -31,10 +31,7 @@ _TARGET_POSE_FUNCTIONS = {
         [0.41585225 + 0.02 * np.sin(counter / 50), 0.36653814, 0.74369377,
          0.32892931, 0.47670484, -0.50546169, 0.63958305], dtype=DEFAULT_TORCH_DTYPE
     ),
-    A2DArm.name: lambda counter: torch.tensor(
-        [0.37139493 + 0.02 * np.sin(counter / 50), 0.36653835, 0.59639430,
-         0.27682388, 0.41047165, -0.53577441, 0.68397909], dtype=DEFAULT_TORCH_DTYPE
-    ),
+    A2DArm.name: lambda counter: _arm_low_error_target(counter),
     Panda.name: lambda counter: torch.tensor(
         [0.4 * np.sin(counter / 50), 0.6, 0.75, 0.7071068, -0.7071068, 0.0, 0.0], dtype=DEFAULT_TORCH_DTYPE
     ),
@@ -50,6 +47,26 @@ _TARGET_POSE_FUNCTIONS = {
 }
 
 PI = np.pi
+
+
+def _arm_low_error_target(counter):
+    """Measured chest-front loop for the current arm checkpoint."""
+    import json
+    from pathlib import Path
+    from time import monotonic
+
+    if not hasattr(_arm_low_error_target, "poses"):
+        data = json.loads((Path(__file__).parent / "demo_targets/a2d_arm_low_error.json").read_text(encoding="utf-8"))
+        _arm_low_error_target.poses = torch.tensor(data["poses"], device=DEVICE, dtype=DEFAULT_TORCH_DTYPE)
+        _arm_low_error_target.duration = float(data.get("cycle_seconds", 36.0))
+    if counter == 0 or not hasattr(_arm_low_error_target, "start_time"):
+        _arm_low_error_target.start_time = monotonic()
+    poses = _arm_low_error_target.poses
+    phase = ((monotonic() - _arm_low_error_target.start_time) % _arm_low_error_target.duration) / _arm_low_error_target.duration * (len(poses) - 1)
+    index = int(phase)
+    pose = torch.lerp(poses[index], poses[index + 1], phase - index)
+    pose[3:] /= torch.linalg.vector_norm(pose[3:])
+    return pose
 
 
 def _coverage_target_function(name):

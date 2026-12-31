@@ -49,7 +49,7 @@ DEFAULT_GRADIENT_CLIP_VAL = 1
 
 
 # Logging stats
-DEFAULT_EVAL_EVERY = 200
+DEFAULT_EVAL_EVERY = 2000
 DEFAULT_VAL_SET_SIZE = 500
 DEFAULT_LOG_EVERY = 20
 DEFAULT_CHECKPOINT_EVERY = 25000
@@ -57,8 +57,8 @@ DEFAULT_CHECKPOINT_EVERY = 25000
 
 """
 # Test the learning rate scheduler
-python scripts/train.py --robot_name=panda --dim_latent_space=7 --learning_rate=0.0005 --batch_size=128 --disable_wandb
-python scripts/train.py --robot_name=a2d --dim_latent_space=9 --learning_rate=0.0005 --batch_size=128 --disable_wandb
+CUDA_VISIBLE_DEVICES=1 python scripts/train.py --robot_name=panda --dim_latent_space=7 --learning_rate=0.0001 --eval_every=20000 --batch_size=128 --disable_wandb
+CUDA_VISIBLE_DEVICES=1 python scripts/train.py --robot_name=a2d --n_epochs=20 --dim_latent_space=10 --learning_rate=0.0001 --eval_every=20000 --batch_size=512 --disable_wandb                           
 """
 
 
